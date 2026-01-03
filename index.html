@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Private Birthday Gift 🎁</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  background:#fff0f5;
+  font-family:'Segoe UI', sans-serif;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  overflow-x:hidden;
+}
+
+/* ❤️ FLOATING LOVE */
+.love{
+  position:fixed;
+  bottom:-40px;
+  font-weight:bold;
+  color:rgba(200,0,50,0.9);
+  animation: floatUp linear infinite;
+  z-index:-1;
+}
+@keyframes floatUp{
+  from{transform:translateY(0) scale(1);opacity:1;}
+  to{transform:translateY(-120vh) scale(1.6);opacity:0;}
+}
+
+/* 🔐 LOCK SCREEN */
+#lockScreen{
+  margin-top:120px;
+  text-align:center;
+}
+#lockScreen input{
+  padding:10px;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+#lockScreen button{
+  margin-top:10px;
+  padding:10px 25px;
+  border:none;
+  border-radius:8px;
+  background:#ff4d6d;
+  color:white;
+  font-size:16px;
+}
+
+/* 🎂 BIRTHDAY TEXT */
+#birthdayText{
+  display:none;
+  margin-top:30px;
+  font-family:'Great Vibes', cursive;
+  font-size:52px;
+  color:#c70039;
+  text-align:center;
+  animation: glow 3s ease-in-out infinite;
+}
+#birthdayText span{
+  display:block;
+  font-size:40px;
+}
+@keyframes glow{
+  0%{text-shadow:0 0 8px #ffb3c6;}
+  50%{text-shadow:0 0 30px #ff4d6d;}
+  100%{text-shadow:0 0 8px #ffb3c6;}
+}
+
+/* 🎁 GIFT AREA */
+#giftContent{
+  display:none;
+  align-items:center;
+  flex-direction:column;
+  position:relative;
+}
+
+/* 🎁 BOX */
+#box{
+  width:140px;
+  height:140px;
+  background:#ff4d6d;
+  border-radius:10px;
+  position:relative;
+  margin-top:20px;
+}
+#box::before{
+  content:"";
+  position:absolute;
+  width:20px;
+  height:100%;
+  background:white;
+  left:50%;
+  transform:translateX(-50%);
+}
+#box::after{
+  content:"";
+  position:absolute;
+  width:100%;
+  height:20px;
+  background:white;
+  top:50%;
+  transform:translateY(-50%);
+}
+#bow{
+  width:34px;
+  height:34px;
+  background:white;
+  border-radius:50%;
+  position:absolute;
+  top:-18px;
+  left:53px;
+}
+
+/* 🎀 RIBBON END */
+#ribbonEnd{
+  width:6px;
+  height:160px;
+  background:white;
+  margin-top:-5px;
+  cursor:pointer;
+}
+
+/* 🧵 THREADS */
+.thread{
+  position:absolute;
+  top:210px;
+  width:3px;
+  height:0;
+  background:#8b0000;
+  transition:height 1s ease;
+}
+#threadLeft{left:calc(50% - 70px);}
+#threadRight{left:calc(50% + 70px);}
+
+/* 📸 PHOTOS */
+.photoFrame{
+  position:relative;
+  margin-top:25px;
+  display:none;
+}
+.photo{
+  width:220px;
+  border-radius:12px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.25);
+}
+.photoFrame::before,
+.photoFrame::after{
+  content:"";
+  position:absolute;
+  top:-6px;
+  width:14px;
+  height:14px;
+  background:#fff0f5;
+  border-radius:50%;
+  box-shadow: inset 0 0 4px rgba(0,0,0,0.4);
+}
+.photoFrame::before{left:50px;}
+.photoFrame::after{right:50px;}
+
+/* ✍️ END MESSAGE */
+#endMessage{
+  display:none;
+  margin:60px 20px 40px;
+  font-family:'Dancing Script', cursive;
+  font-size:30px;
+  color:#7a0020;
+  text-align:center;
+  opacity:0;
+  animation: fadeIn 2s forwards;
+}
+@keyframes fadeIn{to{opacity:1;}}
+
+/* ✍️ SIGNATURE (NAME ONLY) */
+.signatureText{
+  margin-top:22px;
+  font-family:'Dancing Script', cursive;
+  font-size:28px;
+}
+
+.signatureName{
+  margin-top:6px;
+  font-family:'Great Vibes', cursive;
+  font-size:48px;
+  color:#9b002f;
+  letter-spacing:1px;
+  transform:rotate(-2deg);
+}
+
+/* 💥 BURST */
+.burst{
+  position:fixed;
+  font-size:32px;
+  animation: burstFly 2.5s ease-out forwards;
+  pointer-events:none;
+}
+@keyframes burstFly{
+  from{transform:translate(0,0);opacity:1;}
+  to{transform:translate(var(--x),var(--y));opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" src="song.mp3" loop></audio>
+
+<div id="lockScreen">
+  <h2>💖 Private Gift 💖</h2>
+  <p>This surprise is only for you</p>
+  <input type="password" id="password" placeholder="Enter password">
+  <br>
+  <button onclick="checkPassword()">Unlock 🎁</button>
+  <p id="error" style="color:red;"></p>
+</div>
+
+<div id="birthdayText">
+  Happy Birthday My Love
+  <span>I Love You Molluty</span>
+</div>
+
+<div id="giftContent">
+  <div id="box"><div id="bow"></div></div>
+  <div id="ribbonEnd"></div>
+
+  <div id="threadLeft" class="thread"></div>
+  <div id="threadRight" class="thread"></div>
+
+  <div class="photoFrame"><img class="photo" src="photo1.jpg"></div>
+  <div class="photoFrame"><img class="photo" src="photo2.jpg"></div>
+  <div class="photoFrame"><img class="photo" src="photo3.jpg"></div>
+  <div class="photoFrame"><img class="photo" src="photo4.jpg"></div>
+  <div class="photoFrame"><img class="photo" src="photo5.jpg"></div>
+
+  <!-- ✍️ END MESSAGE + NAME SIGNATURE -->
+  <div id="endMessage">
+    If I could give you this gift by my own hands, I would have.<br>
+    For now, we’ll wait until the right time comes.
+
+    <div class="signatureText">Always your love,</div>
+    <div class="signatureName">Misbahudheen</div>
+  </div>
+</div>
+
+<script>
+/* ❤️ FLOATING LOVE */
+setInterval(()=>{
+  const t=["❤","💖","M❤️K"];
+  const l=document.createElement("div");
+  l.className="love";
+  l.innerText=t[Math.floor(Math.random()*t.length)];
+  l.style.left=Math.random()*100+"vw";
+  l.style.fontSize=(30+Math.random()*20)+"px";
+  l.style.animationDuration=(5+Math.random()*6)+"s";
+  document.body.appendChild(l);
+  setTimeout(()=>l.remove(),10000);
+},300);
+
+/* 🔐 PASSWORD */
+function checkPassword(){
+  if(password.value==="loveyou"){
+    lockScreen.style.display="none";
+    birthdayText.style.display="block";
+    giftContent.style.display="flex";
+    bgMusic.play();
+  }else{
+    error.innerText="Wrong password 💔";
+  }
+}
+
+/* 🎀 RIBBON PULL */
+let opened=false;
+ribbonEnd.addEventListener("click",()=>{
+  if(opened) return;
+  opened=true;
+
+  threadLeft.style.height="800px";
+  threadRight.style.height="800px";
+
+  document.querySelectorAll(".photoFrame").forEach(p=>{
+    p.style.display="block";
+  });
+
+  burst();
+
+  setTimeout(()=>{
+    endMessage.style.display="block";
+  },1200);
+});
+
+/* 💥 BURST */
+function burst(){
+  const items=["🦋","🍫","🍬","💖"];
+  for(let i=0;i<40;i++){
+    const b=document.createElement("div");
+    b.className="burst";
+    b.innerText=items[Math.floor(Math.random()*items.length)];
+    b.style.left="50vw";
+    b.style.top="50vh";
+    b.style.setProperty("--x",(Math.random()*500-250)+"px");
+    b.style.setProperty("--y",(Math.random()*-500)+"px");
+    document.body.appendChild(b);
+    setTimeout(()=>b.remove(),2500);
+  }
+}
+</script>
+
+</body>
+</html>
